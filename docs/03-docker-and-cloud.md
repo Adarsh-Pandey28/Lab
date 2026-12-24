@@ -123,3 +123,21 @@ Because `Dockerfile` packages the runtime (`python:3.12-slim`), application code
 3. **Health endpoint (`/health`) & `HEALTHCHECK`:** Load balancers and orchestrators poll `/health` before sending user traffic to a new container revision.
 4. **Logs to `stdout` (`PYTHONUNBUFFERED=1`):** Cloud platforms automatically collect `stdout`/`stderr` into Cloud Logging / CloudWatch / Render Logs without needing log files inside the container.
 5. **Non-root user (`appuser`):** Follows container security best practices required by strict cluster policies.
+
+---
+
+## Part F: Cloud Infrastructure Architecture Diagram
+
+```mermaid
+flowchart LR
+    Dev["Developer (macOS + UTM Ubuntu VM)"] -->|"git push (SSH)"| GH["GitHub Repo (Adarsh-Pandey28/Lab)"]
+    GH -->|"Trigger Build (Dockerfile)"| CI["Cloud Build / CI Pipeline"]
+    CI -->|"Push OCI Image"| Reg["Container Registry (Artifact Registry / ECR)"]
+    Reg -->|"Deploy Revision"| Svc["Managed Container Service (Cloud Run / ECS Fargate / Render)"]
+
+    User["End User / Browser"] -->|"HTTPS :443"| LB["Managed HTTPS Load Balancer"]
+    LB -->|"HTTP :8080 (PORT env)"| Svc
+    Svc -->|"GET /health"| Probe["Health Check Probe"]
+    Svc -->|"stdout / stderr"| Logs["Centralized Cloud Logging"]
+```
+

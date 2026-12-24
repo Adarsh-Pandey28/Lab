@@ -55,3 +55,19 @@ python3 app/server.py
 curl -s http://localhost:8080/health
 curl -s http://localhost:8080/info
 ```
+
+## Concepts Learned
+
+- **Linux Virtualization & Sysadmin:** Running Ubuntu (`aarch64`) inside a UTM VM isolates the Linux kernel and userland from macOS, enabling standard Linux administration (`uname`, `free`, `df`, `chmod`, `ps`, `systemd`, `apt`, and user/group permissions).
+- **Networking & DNS Diagnostics:** `ip addr` and `ip route` inspect interfaces and default gateways; `ping` verifies ICMP reachability and RTT; `nslookup` traces DNS resolution (including systemd-resolved `127.0.0.53`); `curl` inspects HTTP headers and response payloads; and `ss` lists active listening sockets.
+- **Docker Images vs. Containers:** A `Dockerfile` defines a reproducible, layered, non-root OCI image (`lab-web-app:v1`), while `docker run` instantiates an isolated container process (`PID 1`) with its own filesystem, hostname, and network namespace.
+- **Container Ports, Logs & DNS:** `-p 8080:8080` forwards host traffic into the container's `0.0.0.0:8080` listener, `docker logs` reads `stdout`/`stderr` directly, and user-defined bridge networks (`lab-net`) provide built-in DNS resolution by container name (`http://lab-app:8080`).
+- **Cloud Portability:** Because the container is stateless, binds to `0.0.0.0`, reads `PORT` from the environment, exposes `/health`, and logs to `stdout`, the exact same image can be deployed to Cloud Run, Render, Fly.io, or AWS ECS Fargate without code changes.
+
+## Submission Checklist
+
+- **GitHub Repository:** `https://github.com/Adarsh-Pandey28/Lab`
+- **Dockerfile & App Source:** [Dockerfile](Dockerfile), [app/server.py](app/server.py)
+- **Linux & Networking Notes:** [docs/01-linux-vm-and-sysadmin.md](docs/01-linux-vm-and-sysadmin.md), [docs/02-networking-lab.md](docs/02-networking-lab.md), [docs/lab-results.md](docs/lab-results.md)
+- **Cloud Architecture Diagram:** [docs/03-docker-and-cloud.md#part-f-cloud-infrastructure-architecture-diagram](docs/03-docker-and-cloud.md#part-f-cloud-infrastructure-architecture-diagram)
+
